@@ -187,6 +187,20 @@ async fn main() {
 }
 ```
 
+### TLS backend configuration (`native-tls` vs `rustls`)
+
+By default, `bbjwt` uses OpenSSL via `native-tls` (the default `reqwest` TLS backend).
+It can be overriden with Rusttls instead, which is a pure-Rust TLS implementation, by enabling the `tls-rustls feature:
+
+```
+bbjwt = { version = "0.x.y", default-features = false, features = ["tls-rustls"] }
+```
+
+To stick with the default OpenSSL-based setup, `bbjwt` should be declared as a regular dependency:
+
+```
+bbjwt = "0.x.y"
+```
 
 Copyright (c) 2022 basebox GmbH, all rights reserved.
 
